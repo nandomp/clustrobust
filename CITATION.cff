@@ -23,11 +23,10 @@ keywords:
   - meta-learning
   - cluster validity
 preferred-citation:
-  type: article
+  type: unpublished
   title: "Characterising, Predicting, and Improving the Robustness of Clustering Algorithms"
   authors:
     - family-names: "Martínez-Plumed"
       given-names: "Fernando"
-  journal: "ACM Transactions on Knowledge Discovery from Data"
   year: 2026
-  notes: "Manuscript"
+  notes: "Manuscript under review"

@@ -8,7 +8,6 @@
 
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Paper](https://img.shields.io/badge/paper-TKDD%20(manuscript)-b56576.svg)](paper/clustrobust_TKDD.pdf)
 [![Measurements](https://img.shields.io/badge/measurements-840%2C303-355070.svg)](#whats-in-this-repository)
 [![Datasets](https://img.shields.io/badge/datasets-219-6d597a.svg)](#the-benchmark)
 
@@ -34,8 +33,6 @@ than 840,000 measurements**, and show four things:
 | **2. Predict** | Robustness can be forecast from cheap, label-free descriptors *before clustering* | 𝑅² ≈ **0.88** on unseen datasets, **0.70** on unseen dataset families |
 | **3. Transfer** | Robustness to one perturbation largely predicts the others, but not entirely | one component explains 59% of the variance; three are needed for 84% |
 | **4. Improve** | The right intervention rescues a fragile method on the perturbation it fails under | outlier removal lifts single linkage from 0.22 to 0.51 under contamination |
-
-> The full paper is in [`paper/clustrobust_TKDD.pdf`](paper/clustrobust_TKDD.pdf).
 
 ---
 
@@ -223,7 +220,6 @@ clustrobust/
 │   └── interventions.parquet    Experiment 4 raw results (16 datasets × 5 base methods × 7 perturbations)
 ├── results/                     browsable aggregated tables (CSV) regenerated from the battery
 ├── figures/                     the 12 paper figures (PDF) + PNG previews used in this README
-├── paper/clustrobust_TKDD.pdf   the manuscript
 └── tests/test_core.py           correctness checks
 ```
 
@@ -351,12 +347,11 @@ The map read in AMI is essentially unchanged under the adjusted Rand index (per-
 If you use this benchmark, harness, or predictor, please cite:
 
 ```bibtex
-@article{martinezplumed_clustrobust,
-  title   = {Characterising, Predicting, and Improving the Robustness of Clustering Algorithms},
-  author  = {Mart{\'i}nez-Plumed, Fernando},
-  journal = {ACM Transactions on Knowledge Discovery from Data},
-  note    = {Manuscript},
-  year    = {2026}
+@unpublished{martinezplumed_clustrobust,
+  title  = {Characterising, Predicting, and Improving the Robustness of Clustering Algorithms},
+  author = {Mart{\'i}nez-Plumed, Fernando},
+  note   = {Manuscript under review},
+  year   = {2026}
 }
 ```
 
