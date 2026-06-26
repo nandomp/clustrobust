@@ -1,0 +1,65 @@
+# First substantial run, sized to finish on a single core in ~20 min.
+# Representative breadth: ~40 datasets spanning all six benchmark families plus
+# synthetic generators, the fast 11-algorithm battery, all six perturbations.
+# The exhaustive battery (all 69 benchmarks + slow algorithms) lives in full.yaml.
+name: medium
+out_dir: results_medium
+n_jobs: 1                # single core in this environment
+timeout_s: 120
+replicates: 3
+intrinsic_reps: 3
+fallback_k: 8
+magnitudes: [0.0, 0.33, 0.66, 1.0]
+
+datasets:
+  max_points: 1500
+  synthetic:
+    - kind: blobs
+      n: 1200
+      d: [2, 10]
+      k: [3, 10]
+      sep: [8.0]
+      seed: [0, 1]
+    - kind: aniso
+      n: 1200
+      k: [5, 10]
+      sep: [8.0]
+      seed: [0, 1]
+    - kind: moons
+      n: 1200
+      noise: [0.08]
+      seed: [0, 1]
+    - kind: circles
+      n: 1200
+      noise: [0.06]
+      factor: [0.5]
+      seed: [0, 1]
+  clustbench:
+    include:
+      fcps: [lsun, twodiamonds, target, chainlink, atom]
+      graves: [dense, ring, zigzag]
+      sipu: [aggregation, jain, pathbased, compound, flame, r15]
+      uci: [wine, wdbc, ecoli, glass]
+      wut: [smile, olympic, x1, mk1]
+      other: [iris, square]
+
+algorithms:
+  - kmeans
+  - minibatch_kmeans
+  - gmm_full
+  - gmm_diag
+  - birch
+  - agglo_ward
+  - agglo_average
+  - agglo_complete
+  - spectral
+  - dbscan
+  - hdbscan
+
+perturbations:
+  - name: feature_noise
+  - name: subsample
+  - name: outliers
+  - name: feature_subset
+  - name: rescale
+  - name: adversarial_boundary

@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software, the benchmark, or the predictor, please cite the paper and this repository."
+title: "clustrobust: Characterising, Predicting, and Improving the Robustness of Clustering Algorithms"
+abstract: >-
+  A benchmark, measurement harness, and trained predictor for the robustness of clustering
+  algorithms under input perturbation. Robustness is measured label-free, as the self-consistency
+  of a clustering under perturbation, and is shown to be predictable in advance from cheap,
+  label-free dataset descriptors. Includes 840,303 per-instance measurements over 12 algorithms,
+  7 perturbations, and 219 datasets.
+type: software
+authors:
+  - family-names: "Martínez-Plumed"
+    given-names: "Fernando"
+    orcid: "https://orcid.org/0000-0003-2902-6477"
+    affiliation: "Universitat Politècnica de València (VRAIN)"
+license: MIT
+repository-code: "https://github.com/nandomp/clustrobust"
+keywords:
+  - clustering
+  - robustness
+  - stability
+  - perturbation
+  - meta-learning
+  - cluster validity
+preferred-citation:
+  type: article
+  title: "Characterising, Predicting, and Improving the Robustness of Clustering Algorithms"
+  authors:
+    - family-names: "Martínez-Plumed"
+      given-names: "Fernando"
+  journal: "ACM Transactions on Knowledge Discovery from Data"
+  year: 2026
+  notes: "Manuscript"

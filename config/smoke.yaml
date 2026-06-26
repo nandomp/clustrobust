@@ -1,0 +1,43 @@
+# Small, fast configuration to validate the whole pipeline end to end.
+# Runs in well under a minute on a laptop.
+name: smoke
+out_dir: results_smoke
+n_jobs: 4
+timeout_s: 60
+replicates: 3
+intrinsic_reps: 3
+magnitudes: [0.0, 0.33, 0.66, 1.0]
+
+datasets:
+  max_points: 1500
+  synthetic:
+    - kind: blobs
+      n: 1000
+      d: 2
+      k: [3, 6]
+      sep: [8.0]
+      seed: [0, 1]
+    - kind: moons
+      n: 1000
+      noise: [0.08]
+      seed: [0]
+  clustbench:
+    include:
+      fcps: [lsun, twodiamonds]
+      sipu: [aggregation, jain]
+
+algorithms:
+  - kmeans
+  - gmm_full
+  - agglo_ward
+  - spectral
+  - dbscan
+  - hdbscan
+
+perturbations:
+  - name: feature_noise
+  - name: subsample
+  - name: outliers
+  - name: feature_subset
+  - name: rescale
+  - name: adversarial_boundary

@@ -1,0 +1,11 @@
+,most_robust_share_pct
+k-means,71.0
+Spectral,13.8
+HDBSCAN,4.8
+BIRCH,3.8
+GMM (diag),2.9
+MiniBatch k-means,1.4
+Agglomerative (average),1.0
+Single linkage,0.5
+Agglomerative (Ward),0.5
+GMM (full),0.5

@@ -1,0 +1,7 @@
+,Outliers,Feature noise,Heavy-tail noise,Adversarial boundary,Subsample,Feature subset
+Outliers,1.0,0.607,0.793,0.607,0.601,-0.013
+Feature noise,0.607,1.0,0.856,0.698,0.76,-0.105
+Heavy-tail noise,0.793,0.856,1.0,0.626,0.602,-0.085
+Adversarial boundary,0.607,0.698,0.626,1.0,0.676,0.046
+Subsample,0.601,0.76,0.602,0.676,1.0,-0.008
+Feature subset,-0.013,-0.105,-0.085,0.046,-0.008,1.0

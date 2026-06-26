@@ -1,0 +1,72 @@
+# Full-scale configuration for the paper. Sized so reviewers cannot object to the
+# magnitude of the study: a large synthetic grid plus the curated benchmark suite,
+# every registered algorithm, all seven perturbations, a fine magnitude grid and
+# ten replicates. Heavy; run on a workstation/cluster, it is fully resumable.
+#
+# To use the ENTIRE Gagolewski suite (including the large sipu sets and the
+# g2mg/h2mg families, hundreds of datasets), clone the data once and set
+# clustbench.local_path below; then `include: all`.
+name: full
+out_dir: results_full
+n_jobs: -1            # all cores
+timeout_s: 600
+replicates: 10
+intrinsic_reps: 10
+ref_seed: 0
+vary_seed: false
+fallback_k: 8
+magnitudes: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+
+datasets:
+  max_points: 10000
+  synthetic:
+    - kind: blobs
+      n: 2000
+      d: [2, 10, 50]
+      k: [3, 5, 10, 20]
+      sep: [4.0, 8.0, 16.0]
+      seed: [0, 1, 2]
+    - kind: aniso
+      n: 2000
+      d: [2, 10]
+      k: [5, 10]
+      sep: [8.0]
+      seed: [0, 1, 2]
+    - kind: imbalanced
+      n: 2000
+      k: [5, 10]
+      imbalance: [4.0, 16.0]
+      seed: [0, 1, 2]
+    - kind: moons
+      n: 2000
+      noise: [0.05, 0.1, 0.15]
+      seed: [0, 1, 2]
+    - kind: circles
+      n: 2000
+      noise: [0.04, 0.08]
+      factor: [0.5]
+      seed: [0, 1, 2]
+    - kind: highdim_noise
+      n: 2000
+      k: [5, 10]
+      d_info: [5]
+      d_noise: [20, 95]
+      seed: [0, 1, 2]
+  clustbench:
+    # remote: uses the verified DEFAULT_REMOTE_CATALOG (69 datasets).
+    # for the full suite, set local_path to your clone and use include: all
+    local_path: null
+    include: all
+  # openml: [40996, 1468, 40668]   # optional extra real tabular data (needs network)
+
+algorithms:
+  - all                 # every registered classical algorithm (+ deep if torch present)
+
+perturbations:
+  - name: feature_noise
+  - name: heavy_tail_noise
+  - name: subsample
+  - name: outliers
+  - name: feature_subset
+  - name: rescale
+  - name: adversarial_boundary

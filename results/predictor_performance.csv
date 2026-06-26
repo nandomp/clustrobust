@@ -1,0 +1,5 @@
+target,split,R2,Spearman,MAE
+Per-algorithm robustness,In-distribution (held-out datasets),0.875,0.948,0.035
+Per-algorithm robustness,Out-of-distribution (held-out families),0.702,0.874,0.068
+Dataset fragility,In-distribution (held-out datasets),0.943,0.975,0.018
+Dataset fragility,Out-of-distribution (held-out families),0.736,0.925,0.047

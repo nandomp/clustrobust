@@ -1,0 +1,51 @@
+# Experiment 4 (interventions), full scale for a laptop. Uses all cores; resumable.
+# Consensus is the expensive intervention (an ensemble per call); if it dominates
+# the wall-clock from estimate-style timing, reduce n_runs or drop it from the list.
+name: interventions_full
+out_dir: results_interv_full
+n_jobs: -2
+replicates: 5
+fallback_k: 8
+magnitudes: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+
+base_algorithms: [kmeans, gmm_full, agglo_ward, spectral, hdbscan]
+interventions: [none, pca_reduce, outlier_removal, consensus, trimmed_kmeans]
+intervention_params:
+  consensus: {n_runs: 12, sample: 0.8}
+  outlier_removal: {frac: 0.1}
+  trimmed_kmeans: {alpha: 0.1}
+  pca_reduce: {var: 0.95}
+
+perturbations:
+  - name: heavy_tail_noise
+  - name: feature_noise
+  - name: outliers
+  - name: subsample
+
+datasets:
+  max_points: 3000
+  synthetic:
+    - kind: blobs
+      n: 1500
+      d: [2, 10, 50]
+      k: [5, 10]
+      sep: [4.0, 8.0]
+      seed: [0, 1, 2]
+    - kind: moons
+      n: 1500
+      noise: [0.08, 0.12]
+      seed: [0, 1, 2]
+    - kind: highdim_noise
+      n: 1500
+      k: [5, 10]
+      d_info: [5]
+      d_noise: [20, 95]
+      seed: [0, 1, 2]
+    - kind: imbalanced
+      n: 1500
+      k: [5]
+      imbalance: [8.0]
+      seed: [0, 1, 2]
+  clustbench:
+    local_path: null
+    include: all

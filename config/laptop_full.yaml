@@ -1,0 +1,83 @@
+# Recommended "run it overnight on a laptop" configuration.
+#
+# Full benchmark magnitude (point clustbench.local_path at a clone of the data and
+# this pulls in the entire suite, including the g2mg/h2mg families), the fast but
+# representative multi-family battery, all seven perturbations, a nine-point
+# magnitude grid and five replicates. Uses all cores and is fully resumable, so
+# Ctrl-C and rerun to continue.
+#
+# This deliberately omits the four slow self-tuning algorithms (affinity
+# propagation, OPTICS, mean-shift, Bayesian GMM); add them back, or just use
+# full.yaml, once estimate.py tells you the wall-clock is acceptable on your box.
+name: laptop_full
+out_dir: results_full
+n_jobs: -1
+timeout_s: 300
+replicates: 5
+intrinsic_reps: 5
+fallback_k: 8
+magnitudes: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0]
+
+datasets:
+  max_points: 5000           # caps the O(n^2) methods on the largest sets
+  synthetic:
+    - kind: blobs
+      n: 2000
+      d: [2, 10, 50]
+      k: [3, 5, 10, 20]
+      sep: [4.0, 8.0, 16.0]
+      seed: [0, 1, 2]
+    - kind: aniso
+      n: 2000
+      d: [2, 10]
+      k: [5, 10]
+      sep: [8.0]
+      seed: [0, 1, 2]
+    - kind: imbalanced
+      n: 2000
+      k: [5, 10]
+      imbalance: [4.0, 16.0]
+      seed: [0, 1, 2]
+    - kind: moons
+      n: 2000
+      noise: [0.05, 0.1, 0.15]
+      seed: [0, 1, 2]
+    - kind: circles
+      n: 2000
+      noise: [0.04, 0.08]
+      factor: [0.5]
+      seed: [0, 1, 2]
+    - kind: highdim_noise
+      n: 2000
+      k: [5, 10]
+      d_info: [5]
+      d_noise: [20, 95]
+      seed: [0, 1, 2]
+  clustbench:
+    # Set local_path to a clone for the FULL suite; leave null to use the
+    # verified 69-dataset remote catalog without any download.
+    local_path: null
+    include: all
+
+algorithms:
+  - kmeans
+  - minibatch_kmeans
+  - gmm_full
+  - gmm_diag
+  - birch
+  - agglo_ward
+  - agglo_average
+  - agglo_complete
+  - agglo_single
+  - spectral
+  - dbscan
+  - hdbscan
+
+perturbations:
+  - name: feature_noise
+  - name: heavy_tail_noise
+  - name: subsample
+  - name: outliers
+  - name: feature_subset
+  - name: rescale
+  - name: adversarial_boundary

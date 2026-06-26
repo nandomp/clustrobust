@@ -1,0 +1,53 @@
+# Experiment 4 (interventions), sized to run on a single core in resumable chunks.
+# Datasets chosen to span the structure types where interventions should matter:
+# outlier-heavy (graves *_outliers), high-dimensional noise (synthetic hd, where
+# PCA should help), and clean baselines (blobs, moons, lsun).
+name: interventions
+out_dir: results_interv
+n_jobs: 1
+replicates: 2
+fallback_k: 8
+magnitudes: [0.0, 0.33, 0.66, 1.0]
+
+base_algorithms: [kmeans, gmm_full, agglo_ward, agglo_single, dbscan]
+interventions: [none, pca_reduce, outlier_removal, consensus, trimmed_kmeans]
+intervention_params:
+  consensus: {n_runs: 6, sample: 0.8}
+  outlier_removal: {frac: 0.1}
+  trimmed_kmeans: {alpha: 0.1}
+  pca_reduce: {var: 0.95}
+
+perturbations:
+  - name: heavy_tail_noise
+  - name: outliers
+  - name: subsample
+
+datasets:
+  max_points: 1200
+  synthetic:
+    - kind: blobs
+      n: 1000
+      d: [2, 10]
+      k: [5]
+      sep: [8.0]
+      seed: [0, 1]
+    - kind: moons
+      n: 1000
+      noise: [0.08]
+      seed: [0, 1]
+    - kind: highdim_noise
+      n: 1000
+      k: [5]
+      d_info: [5]
+      d_noise: [50]
+      seed: [0, 1]
+    - kind: aniso
+      n: 1000
+      k: [5]
+      sep: [8.0]
+      seed: [0, 1]
+  clustbench:
+    include:
+      graves: [ring_outliers, zigzag_outliers, ring]
+      sipu: [aggregation, jain]
+      fcps: [lsun]
